@@ -20,8 +20,9 @@ Allow pushing a custom map filter:
 - [ ] allowing only a certain predefined subset of maps (e.g. touring)
 - [ ] — Come up with a way to define the subsets of maps, karts, users, etc.
 - [ ] allowing only available maps
-- [ ] allow to specify if there should be track selection screen
-- [ ] allow to specify whether the command should tell the map(s) or not
+- [ ] allow to specify if there should be track selection screen (this parameter should be global and overridden by the queue)
+- [ ] allow to specify whether the command should tell the map(s) or not (this parameter should be global and overridden by the queue)
+- [ ] — Keep in mind that when something is pushed in advance, telling can be at the time of pushing, or at the time before that game, and in the latter case, it should be done when the previous game has ended and the server is reset. It may require a bit more code
 - [ ] combining the above in all possible combinations
 - [x] Allow pushing a random map for any filter
 - [x] Allow applying "select $n$ random maps from the result" to any filter
@@ -67,15 +68,17 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 
 - [ ] Implement subcommands (including typo fixing)
 - [ ] Rewrite some commands to have subcommands: `/queue show`, `/length check`, ...
-- [ ] Subcommands should be able to have different permissions
+- [ ] Subcommands should be able to have different permissions (for example, `/slots` and other commands listed above are not invokable ingame)
 - [ ] Rework all command permissions
 - [ ] Offer to copy the whole fixed command line when a local command is misspelled
 - [ ] (Doubts) Show alias instead of actual command in the voting message if alias is used
 - [ ] (Could be already done?) Add aliases to typo fixer
 - [ ] Fix `Pick one of -1 options using /1, etc., or use /0, or type a different command`
 - [ ] Decide when to print the message to the player invoking the command (if it wasn't invoked after a vote) and when to all players (currently most commands are intended to show all server changes to all players)
-- [ ] Add a command (allow to print alongside description?) to print server's basic settings in some convenient format (specify it in server config if needed?) so that people can know immediately how many slots are available, what is needed to play, etc
+- [ ] Add a command (allow to print alongside description?) to print server's basic settings in some convenient format (specify it in server config if needed?) so that people can know immediately the GP scoring, how many slots are available, what is needed to play, what's next in the queue, etc.
 - [ ] (?) Remove trailing spaces from commandline (can it accidentally change something that already works?) otherwise there is strange behaviour, e.g. `/getaddons ` with space uses soccer
+- [ ] Do not store all commands from `data/commands.xml` in that file, as adding your own commands would cause `/version` to be `dirty` even if the code is the same (make a separate file which is .gitignore'd in advance or is stored outside of code folder?)
+- [ ] Merge network console commands and command manager commands (including quitting server, etc.)
 
 ### Command proposals
 
@@ -85,30 +88,48 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] — How exactly should they work?
 - [x] Auth commands
 
-#### Single commands / added functionality
+#### New commands/options
 - [ ] `/randomnewplayers` to assign GP teams to newly arrived players
-- [ ] Remake `/mute` (if it isn't done yet)
-- [ ] — (Does it happen now?) Current `/mute` probably doesn't work with absent players (intended by base repo?) - tells to do `/0` and then `Pick one of 1 options, or use /0, or a different command`
 - [ ] Show current game result in the lobby with `/result`
 - [x] — Show count for soccer
 - [ ] — Show something for racing
 - [ ] — Show count for battle modes
 - [ ] — Allow showing some info for multi-game modes (GP, Kart elimination, tournaments, ...)
 - [ ] — (Doubt) Add auto notifications on goals/leader change/similar
-- [ ] Add parameter to `/moreaddons` / `/getaddons` - how many lines to show (think about parameter order)
 - [ ] Allow to auto change allowstart (and/or other parameters?) at certain timestamp, without hammers
 - [ ] Allow to initialize server with `/allowstart 0` being already set
-- [ ] Add a command that tells why is a certain player hourglassed
+- [ ] Add a command that tells why is a certain player hourglassed or otherwise limited (for example, having a Kart elimination limit)
 - [ ] Add a command to see certain player's addons
+- [ ] Allow to formally add a map using a hammer/superuser command (to avoid restarts only to bring v1 of an addon - later versions just update the addon contents, not the fact it exists)
+- [ ] Add a command for server admin (report-type) message - current SQL query that is needed for that is hard to remember
+- [ ] Add restart and restart-if-empty commands
+
+#### Add functionality to existing commands/options
+- [ ] Remake `/mute` (if it isn't done yet)
+- [ ] — (Does it happen now?) Current `/mute` probably doesn't work with absent players (intended by base repo?) - tells to do `/0` and then `Pick one of 1 options, or use /0, or a different command`
+- [ ] Add parameter to `/moreaddons` / `/getaddons` - how many lines to show (think about parameter order)
+- [ ] Add parameter `[player]` for those addon query function which are used to check your addons (think about parameter order)
 - [ ] (?) Should `/getaddons` still list all addons available to install, no matter what is allowed to play on the server? (Rather no but it's discussable)
 - [ ] Addon count for joining players/those who change their addons in the lobby should be counted only over allowed maps in all commands (for example, if 12 addons are allowed and play threshold is 6, one needs 6 of **those 12** addons)
 - [ ] (Supposedly client side) Detect outdated addons installed by players and do something about it (ask to update if server config allows / player consents for such messages? don't allow to select them to avoid crashes?)
+- [ ] Add language to CommandManager context
+- [ ] — It should be possible in the future to translate messages used in CommandManager
+- [ ] If the mode is switched from non-team one to team one, players are currently colored using screen order including spectators (and hourglassed players too? Not sure), which is wrong as teams can have different size
+- [ ] Color newcomers in team modes into a weaker team color if the team sizes are equal (or into a random color?) (`server_lobby:4551`)
+- [ ] Allow loading a few tracks from separate folders (specify them in the config file? or in command line argument?)
+- [ ] Allow to change physical config with server command
+- [ ] — powerup file
+- [ ] — kart characteristics file
 
 #### Bugs / Issues
 - [ ] Mark local accounts' messages ingame to avoid impersonation or confusion
 - [ ] (Does it happen now?) Fix asterisk usage bugs that happen sometimes
 - [ ] Desync was already fixed somehow before, but it occurs again pretty often
 - [ ] (Does it happen now?) There may be bugs with TV players (unspecified which)
+- [ ] Sometimes you can try to install a missing addon but it's already installed ([example](https://cdn.discordapp.com/attachments/942768121956167710/1012010972967358576/unknown.png)), to fix that you need to /uninstalladdon first - how to reproduce? It is also said that it happens when a player modifies the folder with addons manually, and also that offline those maps are not available too
+- [ ] `/addonrevision` is said to be invoked server side instead of client side, so it fails
+- [ ] Leaving and rejoining battle too fast can lead to a message saying there is no place in the arena / the game has ended
+- [ ] `/scoring`, `/length`, `/queue` without parameters should print the current value of the setting
 
 ##### Speedrunning commands
 - [ ] `/record` should take the current/last used track (or last queried track?) by default
@@ -122,7 +143,7 @@ Voting could be seen in a few previously made fork versions, however, its possib
 
 - [ ] Allow to revoke any vote
 - [ ] Allow to see the list of votes
-- [ ] Spectators should have limited voting ability (a separate permission is needed for spectator voting) or even be not counted at all
+- [ ] Spectators/hourglasses should have limited voting ability (a separate permission is needed for spectator voting) or even be not counted at all
 - [ ] — It's unclear how to handle existing votes if a player moves into/out of the spectate mode
 - [ ] Allow voting for number of laps / time somehow (together with the map?)
 - [ ] Add votes to `/preserve` so that if that is set in the config, votes are removed when all players leave
@@ -130,22 +151,31 @@ Voting could be seen in a few previously made fork versions, however, its possib
 - [x] .
 - [ ] (Does it happen now?) `/vote` without arguments somehow fails
 - [ ] (Does it happen now?) When someone leaves for some reason it doesn't recount everything (or was it a different threshold?)
+- [ ] Votable commands' (in particular, `/slots`) votability should be specified in the config
+- [ ] Bots shouldn't be counted when voting. [Example](https://media.discordapp.net/attachments/1013102114727268462/1023636226743480340/unknown.png), [/slots 1 result](https://cdn.discordapp.com/attachments/1013102114727268462/1023636429244473465/unknown.png), [/slots 2 result](https://cdn.discordapp.com/attachments/1013102114727268462/1023636513143136326/unknown.png)
 
-### Crown order and spectating
+### Crown order / spectating / hourglassed players
 
 Crown order is different from the official version, partially due to different behaviour of `/spectate` command and a few inconveniences in the official implementation of hourglassed players (IIRC).
 
 - [ ] Fix the situation when the spectators are ahead of non-spectators joining later in the crown order
 - [ ] (Does it happen now?) Spectators may have problems unspectating (should have been resolved before in one of commits?)
 - [ ] Fix the join sound happening when there are hourglassed players
+- [ ] After switching from battle to racing (or generally between modes), some players may be hourglassed for no reason. Examples: [jonny12x was hourglassed here after Battle Island](https://cdn.discordapp.com/attachments/942768121956167710/1009509361296621639/unknown.png), +1 more example when 14th or even 13th player(s) were hourglassed.
+- [ ] When everyone in the lobby is in spectate mode (supposedly in ownerless server) and one player does `/spectate 0` and then goes back from kart selection with ESC, that player is still in spectate mode (but not other players)
+- [ ] Should livejoin into "Install X addons" game be allowed for everyone? (I think yes (and this is the case now), they don't influence the choice anyway)
+- [ ] Hourglassed crowned player gets no message when pressing start (both on singleplayer and regular servers)
+- [ ] (Does it happen now?) When someone spectates a soccer game, some players might be unable to change teams (while some other might be able at the same moment)
+- [ ] Sometimes, `[error  ] ServerLobby: Too many players and cannot set spectate for late coming players!` spams all the time when the ownerless server is empty
 
 ### Typo fixer
 
 - [ ] Typo fixer should only suggest available commands according to permissions
+- [ ] Make it easy to remove typos from a few options only (like `a|b|ccccc|ddd`)
 
 ### Tournament, GPs and related stuff
 
-Before #5, soccer tournaments were held in a separate mode, with own commands. But even if the PR isn't really related to it (except that the commands will have unified format, etc), some things that were previously handling similar things may be united, including some team GP code. There are also some other things that could be useful to implement.
+Before #5, soccer tournaments were held in a separate mode, with own commands. But even if the PR isn't really related to it (except that the commands will have unified format, etc.), some things that were previously handling similar things may be united, including some team GP code. There are also some other things that could be useful to implement.
 
 - [ ] (?) Allow choosing between tournament timer and tournament start button in ownerless case
 - [ ] Generalize tournament to CTF
@@ -153,11 +183,15 @@ Before #5, soccer tournaments were held in a separate mode, with own commands. B
 - [ ] Make `/team` of GP code work like `/role` in tournament code (so that `/randomteams` works either way, there may be judges in GPs, etc.)
 - [ ] During the $n$-th game of GP, it says `Grand Prix standings after $n$ of ?? games`, which is incorrect
 - [ ] Add more gap-based GP scoring systems
+- [ ] Clarify format for `/scoring` - currently only `int`s are allowed and it's kind of strange
 - [ ] Join `m_tour_must_have` and `play-requirement-tracks`
 - [ ] — (Does it happen now?) It is said that when an hourglassed player pressed start, there is no message and `ServerLobby: Too many players and cannot set spectate for late coming players!` appears. Not sure about that or whether it happened when attempting to do the above
+- [ ] Fix a confusion when the tournament rules and the server config itself tell game 0 to be of different targets
+- [ ] Allow to refer to teams like to categories (`#example`) and expand the usage of `#`
 
 ### Database changes
 
+- [ ] If a local account player quits, the corresponding database record does not have `*`: [picture](https://cdn.discordapp.com/attachments/1013102114727268462/1040625522381684766/image.png)
 - [ ] Update all table creation queries so that the below changes can be used
 
 Change database schema and code to save the following on the server:
@@ -168,6 +202,7 @@ Change database schema and code to save the following on the server:
 - [ ] config
 - [ ] map version (update timestamp?)
 - [ ] disconnection time if any
+- [ ] team (either name or number, can it be merged with kart color?)
 - results from other modes:
 - [ ] — Soccer
 - [x] — FFA
@@ -189,8 +224,11 @@ Change database schema and code to save the following on the server:
 
 ## Documentation and comments
 
-- [ ] Fix GP scoring description: 'empty for default' is not correct
-
+- [ ] Fix GP scoring description: 'empty for default' is not correct, and also it's not like only fixed and inc are available (note: even more modes could be added)
+- [ ] Fix help for `/team` (note: when merging tournament and team code, the help may change)
+- [ ] Review `data/commands.xml` (and other files that contain command descriptions if any) and check that every command has correct description
+- [ ] `/slots 0` is probably not allowed even tho help says it is - either the help needs to be fixed, or chat servers should be actually `/slots 0` instead
+- [ ] `troll-min-normal-speed` has `wron_way` in description
 
 
 
@@ -215,7 +253,11 @@ This contains issues that were listed long time ago and are uncategorized. Somet
 - [ ] GP server should be configurable unlike in official code (previous experience tells server_config.cpp:435 may have something to do with this)
 - [ ] In `case REGISTER_SELF_ADDRESS` around line 1754, `isGP` may be not really needed (?)
 - [ ] `/0`, `/1`, `/2`, `/3`, `/4`, `/5` are too funny
-- [ ] In places with `if (ffa_world etc)` probably a virtual method for world that is overridden in ffaworld would be better
+- [ ] In places with `if (ffa_world etc.)` probably a virtual method for world that is overridden in ffaworld would be better
 - [ ] (Does it happen now?) Some record badges are not shown sometimes (e.g. one of RT4 badges for kimden)
+- [ ] (Is it needed?) Rename binary to not coincide / better differ from base version
+- [ ] Investigate when and why the servers start resetting themselves to the initial state (after the game) very slowly
+- [ ] Allow specifying default durations of soccer games (battle too?) in server config or addons themselves
+- [ ] (Upstream?) Links with ampersands (or some other chars?) are not properly clickable - the clicked part is cut up to `&`. Or does it depend on where to click? [Example](https://cdn.discordapp.com/attachments/1013102114727268462/1051228537698390076/image.png)
 - [x] .
 - [ ] Consider the possibility to make GP working in FFA mode (previous experience tells that small fixes are enough for clients to handle it) and soccer (even if the interface is kind of broken then). Probably it's for client side changes as they prevent useless crashes. Supposedly it doesn't work for CTF.
