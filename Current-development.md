@@ -32,9 +32,9 @@ Allow pushing a custom map filter:
 - [ ] Allow specifying max number of players for a map (as it is currently a part of filter code; is it really needed?)
 - [ ] — Consider other things that could be specified when pushing into the queue
 - [x] .
-- [ ] Add `/queue clear`
-- [ ] Add `/queue shuffle`
-- [ ] Queue should show the size
+- [x] Add `/queue clear`
+- [x] Add `/queue shuffle`
+- [x] Queue should show the size
 - [ ] Make a votable subcommand for voting for next track `/next` (for pushing a track into the queue?)
 - [ ] When the mode is changed, change the queue in some way so that maps cannot be used in an incompatible mode (fixing #12 completely)
 - [ ] — Consider different options: just skip the incompatible maps? or remove them instantly? or only when they are the next in the order? What if someone changed the mode accidentally?
@@ -73,7 +73,7 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] Fix `Pick one of -1 options using /1, etc., or use /0, or type a different command`
 - [ ] Decide when to print the message to the player invoking the command (if it wasn't invoked after a vote) and when to all players (currently most commands are intended to show all server changes to all players)
 - [ ] Add a command (allow to print alongside description?) to print server's basic settings in some convenient format (specify it in server config if needed?) so that people can know immediately the GP scoring, how many slots are available, what is needed to play, what's next in the queue, etc.
-- [ ] — Maybe deescription should print anything specified in the config format, including server parameters and files, and then the current (simple) description could be made a usual text/file command that can be also printed inside the new description?
+- [ ] — Maybe description should print anything specified in the config format, including server parameters and files, and then the current (simple) description could be made a usual text/file command that can be also printed inside the new description?
 - [ ] (?) Remove trailing spaces from commandline (can it accidentally change something that already works?) otherwise there is strange behaviour, e.g. `/getaddons ` with space uses soccer
 - [ ] Do not store all commands from `data/commands.xml` in that file, as adding your own commands would cause `/version` to be `dirty` even if the code is the same (make a separate file which is .gitignore'd in advance or is stored outside of code folder?)
 - [ ] Merge network console commands and command manager commands (including quitting server, etc.)
@@ -101,13 +101,13 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] Allow to formally add a map using a hammer/superuser command (to avoid restarts only to bring v1 of an addon - later versions just update the addon contents, not the fact it exists)
 - [ ] Add a command for server admin (report-type) message - current SQL query that is needed for that is hard to remember
 - [ ] Add restart and restart-if-empty commands
-- [ ] `/id` command, same as checkaddon but simply giving the id (with typo fixing of course)
+- [x] `/id` command, same as checkaddon but simply giving the id (with typo fixing of course)
 - [ ] `/addons` but only count
 - [ ] Allow `grep` over addons printed - or over files
 - [ ] (Doubts) Allow to use a command like "I want to stay on the server but I'll be away for $n$ minutes", and then the server doesn't kick the player from ingame. It probably differs from usual `/spectate` in the way that you can have a `/spectate` effect when being ingame - not sure it is needed
 - [ ] Add hitbox thresholds to server config so that overly big and / or small karts are not allowed server-side (client may use them but for server the hitbox will be tux / anything else? / specified?) 
 - [ ] Reset command for soccer
-- [ ] Kart elimination for soccer - each goal the opposite team gets a gnu more (for ctf, each flag?)
+- [ ] (Possible only if kart changing ingame is possible) Kart elimination for soccer - each goal the opposite team gets a gnu more (for ctf, each flag?)
 
 #### Add functionality to existing commands/options
 - [ ] Remake `/mute` (if it isn't done yet)
@@ -146,7 +146,8 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] Sometimes you can try to install a missing addon but it's already installed ([example](https://cdn.discordapp.com/attachments/942768121956167710/1012010972967358576/unknown.png)), to fix that you need to /uninstalladdon first - how to reproduce? It is also said that it happens when a player modifies the folder with addons manually, and also that offline those maps are not available too
 - [ ] `/addonrevision` is said to be invoked server side instead of client side, so it fails
 - [ ] Leaving and rejoining battle too fast can lead to a message saying there is no place in the arena / the game has ended
-- [ ] `/scoring`, `/length`, `/queue` without parameters should print the current value of the setting
+- [x] `/scoring`, `/length`, `/queue` without parameters should print the current value of the setting
+- [ ] — Check if default scoring works correctly
 - [ ] (Does it happen now?) `<max-players-in-game value="0" />` used to take wrong value when using a template config
 - [ ] — Check other commands that take such values from template config
 - [ ] (Proper testing needed) `/randomteams` used to crash when used at the same moment as someone else joining
@@ -155,6 +156,9 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] (Doubt) Don't allow tracks that don't have reverse, with `/direction 1`
 - [ ] (Doubt, probably won't be fixed?) Using a `/start` command shortly after (in terms of server time) the actual `/start` produces `You don't have permission to invoke this command`
 - [ ] Queue filter push can make it `No tracks for playing` upon start button click - when push_back/pop_back (not sure) and when someone doesn't have maps or installs them
+- [ ] (?) Rename `/shuffle` (which sets if the GP grid is shuffled or sorted by points) to avoid confusion with `/queue shuffle`
+- [ ] Add a separate class for GP scoring systems and avoid hardcoding them in `ServerLobby::loadCustomScoring`
+- [ ] (?) Remove `/queue show` and `/length check` for the reason that the base functions do the same
 
 #### Speedrunning commands
 - [ ] `/record` should take the current/last used track (or last queried track?) by default
@@ -254,7 +258,7 @@ Change database schema and code to save the following on the server:
 ## General issues
 
 - [ ] Investigate why servers crash upon closing
-- [ ] Investigate why servers don't have IPv6 in around $30\%$ of starts
+- [ ] Investigate why servers don't have IPv6 in around $30$% of starts
 
 
 
