@@ -239,11 +239,11 @@ Change database schema and code to save the following on the server:
 - [x] player's kart
 - [ ] fastest lap per player
 - [x] difficulty
-- [ ] player's kart color
-- [ ] config
+- [x] player's kart color
+- [x] config
 - [ ] map version (update timestamp?)
-- [ ] disconnection time if any
-- [ ] team (either name or number, can it be merged with kart color?)
+- [x] disconnection time if any
+- [x] team (currently using kart color — should it be denoted by name or number?)
 - results from other modes:
 - [ ] — Soccer
 - [x] — FFA
