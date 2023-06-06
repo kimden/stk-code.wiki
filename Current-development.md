@@ -108,6 +108,7 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] Add hitbox thresholds to server config so that overly big and / or small karts are not allowed server-side (client may use them but for server the hitbox will be tux / anything else? / specified?) 
 - [ ] Reset command for soccer
 - [ ] (Possible only if kart changing ingame is possible) Kart elimination for soccer - each goal the opposite team gets a gnu more (for ctf, each flag?)
+- [ ] Add a command to install last several addon maps / karts used (for karts, it's clear that there may be several per game). This could help installing those karts which are used by certain set of players on a constant basis
 
 #### Add functionality to existing commands/options
 - [ ] Remake `/mute` (if it isn't done yet)
@@ -152,6 +153,7 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] — Check other commands that take such values from template config
 - [ ] (Proper testing needed) `/randomteams` used to crash when used at the same moment as someone else joining
 - [ ] If there is no starting positions, put the kart at least somewhere in the map
+- [ ] — When that is implemented, technically, the limits of 10/14 slots can be removed completely. Speaking honestly, those limits already do not take anything about maps into account, some maps have more player slots. Instead, if the karts are not put randomly into the arena, the server should only allow those maps which fit this number of players
 - [ ] (Doubt) When not preserving `laps`, reset to what is written in server config, not to default `-1 -1` (should it be done for queue/replay too? or rather allow to specify to what to reset?)
 - [ ] (Doubt) Don't allow tracks that don't have reverse, with `/direction 1`
 - [ ] (Doubt, probably won't be fixed?) Using a `/start` command shortly after (in terms of server time) the actual `/start` produces `You don't have permission to invoke this command`
@@ -281,6 +283,16 @@ Change database schema and code to save the following on the server:
 
 
 
+## Great projects
+
+This section contains things that probably are not going to be implemented soon, still they should be listed here.
+
+- [ ] Marathon racing
+- [ ] — Allow changing kart
+- [ ] — Allow changing driver
+- [ ] — Allow selecting length not fitting into int8
+- [ ] Other tournament formats for any mode (or any mode that is team-based / vice versa)
+- [ ] — Generalize the format, and then implement a few so that others can be implemented likewise
 
 
 
