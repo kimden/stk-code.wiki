@@ -63,14 +63,14 @@ The same as everything above but applies to karts.
 
 Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull/5). It allows all the commands to behave in a standartized way, to have common mechanisms of getting help, fixing typos, having votes, etc. Even though technically most of the commands' intrinsics are still located in server_lobby.cpp and currently the command manager only does some common functions for commands, it can later incorporate all the stuff in server_lobby.cpp related to commands.
 
-- [ ] Implement subcommands (including typo fixing)
-- [ ] Rewrite some commands to have subcommands: `/queue show`, `/length check`, ...
-- [ ] Subcommands should be able to have different permissions (for example, `/slots` and other commands listed above are not invokable ingame)
+- [x] Implement subcommands (including typo fixing)
+- [x] Rewrite some commands to have subcommands: `/queue show`, `/length check`, ...
+- [x] Subcommands should be able to have different permissions (for example, `/slots` and other commands listed above are not invokable ingame)
 - [ ] Rework all command permissions
 - [ ] Offer to copy the whole fixed command line when a local command is misspelled
 - [ ] (Doubts) Show alias instead of actual command in the voting message if alias is used
 - [ ] (Could be already done?) Add aliases to typo fixer
-- [ ] Fix `Pick one of -1 options using /1, etc., or use /0, or type a different command`
+- [x] Fix `Pick one of -1 options using /1, etc., or use /0, or type a different command`
 - [ ] Decide when to print the message to the player invoking the command (if it wasn't invoked after a vote) and when to all players (currently most commands are intended to show all server changes to all players)
 - [ ] Add a command (allow to print alongside description?) to print server's basic settings in some convenient format (specify it in server config if needed?) so that people can know immediately the GP scoring, how many slots are available, what is needed to play, what's next in the queue, etc.
 - [ ] — Maybe description should print anything specified in the config format, including server parameters and files, and then the current (simple) description could be made a usual text/file command that can be also printed inside the new description?
@@ -158,7 +158,7 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] (Doubt) Don't allow tracks that don't have reverse, with `/direction 1`
 - [ ] (Doubt, probably won't be fixed?) Using a `/start` command shortly after (in terms of server time) the actual `/start` produces `You don't have permission to invoke this command`
 - [ ] Queue filter push can make it `No tracks for playing` upon start button click - when push_back/pop_back (not sure) and when someone doesn't have maps or installs them
-- [ ] (?) Rename `/shuffle` (which sets if the GP grid is shuffled or sorted by points) to avoid confusion with `/queue shuffle`
+- [ ] (Seems like not needed with subcommands?) Rename `/shuffle` (which sets if the GP grid is shuffled or sorted by points) to avoid confusion with `/queue shuffle`
 - [ ] Add a separate class for GP scoring systems and avoid hardcoding them in `ServerLobby::loadCustomScoring`
 - [ ] (?) Remove `/queue show` and `/length check` for the reason that the base functions do the same
 
@@ -270,7 +270,7 @@ Change database schema and code to save the following on the server:
 - [ ] Fix GP scoring description: 'empty for default' is not correct, and also it's not like only fixed and inc are available (note: even more modes could be added)
 - [ ] Fix help for `/team` (note: when merging tournament and team code, the help may change)
 - [ ] Review `data/commands.xml` (and other files that contain command descriptions if any) and check that every command has correct description
-- [ ] `/slots 0` is probably not allowed even tho help says it is - either the help needs to be fixed, or chat servers should be actually `/slots 0` instead
+- [x] `/slots 0` is probably not allowed even tho help says it is - either the help needs to be fixed, or chat servers should be actually `/slots 0` instead
 - [ ] `troll-min-normal-speed` has `wron_way` in description
 - [ ] `direction` is not listed in `preserve` config option help
 
