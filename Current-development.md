@@ -138,6 +138,7 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] — Time to kick idle players if kicking at all
 - [ ] — Everything else?
 - [ ] Change artist debug checkline crossing message so that there is kart number — for the ease of processing after the race
+- [x] Add `/everypas`, make it sortable
 
 #### Bugs / Issues
 - [ ] Mark local accounts' messages ingame to avoid impersonation or confusion
@@ -157,7 +158,7 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] (Doubt) When not preserving `laps`, reset to what is written in server config, not to default `-1 -1` (should it be done for queue/replay too? or rather allow to specify to what to reset?)
 - [ ] (Doubt) Don't allow tracks that don't have reverse, with `/direction 1`
 - [ ] (Doubt, probably won't be fixed?) Using a `/start` command shortly after (in terms of server time) the actual `/start` produces `You don't have permission to invoke this command`
-- [ ] Queue filter push can make it `No tracks for playing` upon start button click - when push_back/pop_back (not sure) and when someone doesn't have maps or installs them
+- [x] Queue filter push can make it `No tracks for playing` upon start button click - when push_back/pop_back (not sure) and when someone doesn't have maps or installs them (apparently happened when all players individually satisfy the requirements, but together they don't, and the start button was pressed at least once)
 - [ ] (Seems like not needed with subcommands?) Rename `/shuffle` (which sets if the GP grid is shuffled or sorted by points) to avoid confusion with `/queue shuffle`
 - [ ] Add a separate class for GP scoring systems and avoid hardcoding them in `ServerLobby::loadCustomScoring`
 - [ ] (?) Remove `/queue show` and `/length check` for the reason that the base functions do the same
@@ -265,7 +266,7 @@ Change database schema and code to save the following on the server:
 
 
 
-## Documentation and comments
+## Documentation, comments and cleanup
 
 - [ ] Fix GP scoring description: 'empty for default' is not correct, and also it's not like only fixed and inc are available (note: even more modes could be added)
 - [ ] Fix help for `/team` (note: when merging tournament and team code, the help may change)
@@ -273,6 +274,7 @@ Change database schema and code to save the following on the server:
 - [x] `/slots 0` is probably not allowed even tho help says it is - either the help needs to be fixed, or chat servers should be actually `/slots 0` instead
 - [ ] `troll-min-normal-speed` has `wron_way` in description
 - [ ] `direction` is not listed in `preserve` config option help
+- [ ] Clean up usage of strings "kart", "map", "track", "arena", "field", "soccer"(s), synchronize them in `getAddonPreferredType`
 
 
 
