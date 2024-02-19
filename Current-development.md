@@ -43,7 +43,7 @@ Allow pushing a custom map filter:
 
 If the regular map queue is empty, one would probably still like to apply a few map filters... and for that, a *default filter* could be made so that it's always applied. One could also want to apply different filters periodically, so probably it makes more sense to organize those default filters into a *default map queue* - so that it's only used when the regular, "manual" queue is empty.
 
-- [ ] Add the default map queue
+- [x] Add the default map queue
 
 ### Kart queue
 
@@ -139,6 +139,7 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] — Everything else?
 - [ ] Change artist debug checkline crossing message so that there is kart number — for the ease of processing after the race
 - [x] Add `/everypas`, make it sortable
+- [ ] `/randomemoji`
 
 #### Bugs / Issues
 - [ ] Mark local accounts' messages ingame to avoid impersonation or confusion
