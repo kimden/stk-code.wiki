@@ -49,12 +49,13 @@ If the regular map queue is empty, one would probably still like to apply a few 
 
 The same as everything above but applies to karts.
 
-- [ ] Allow forcing everyone to have the same kart
-- [ ] Add kart queue
+- [x] Allow forcing everyone to have the same kart
+- [x] Add kart queue
 - [ ] — Come up with what to do if an addon is pushed, but it's not required and someone doesn't have it
-- [ ] (?) Add default kart queue
+- [x] Add default kart queue
 - [ ] Integrate Kart elimination and the kart queue
-
+- [ ] Fix / investigate if it's related: Addon karts became normal client-side but tux hitbox + medium class server-side (caused by either b5eeb68 or a582102)
+- [ ] Fix / investigate if it's related: Intense lag spikes for a short time period (sometimes during the whole game)
 
 
 
