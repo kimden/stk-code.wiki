@@ -54,10 +54,16 @@ The same as everything above but applies to karts.
 - [ ] — Come up with what to do if an addon is pushed, but it's not required and someone doesn't have it
 - [x] Add default kart queue
 - [ ] Integrate Kart elimination and the kart queue
-- [ ] Fix / investigate if it's related: Addon karts became normal client-side but tux hitbox + medium class server-side (caused by either b5eeb68 or a582102)
+- [x] Fix / investigate if it's related: Addon karts became normal client-side but tux hitbox + medium class server-side (caused by either b5eeb68 or a582102)
 - [ ] Fix / investigate if it's related: Intense lag spikes for a short time period (sometimes during the whole game)
 
-
+### Other/combined queues
+- [x] Implement combined actions for queues (kart + track), except pushing
+- [ ] Which other queues are needed? Do they need to be a single queue or combining should be only done using a single push command? For example, it is inconvenient to push track and direction at the same time, but also making a separate queue for length of game seems a bit too much
+- [ ] - for length
+- [ ] - for direction
+- [ ] - for other restrictions like slots, max number of players on a map?
+- [ ] - for different configs?
 
 
 ## Command manager
@@ -298,6 +304,7 @@ This section contains things that probably are not going to be implemented soon,
 - [ ] Other tournament formats for any mode (or any mode that is team-based / vice versa)
 - [ ] — Generalize the format, and then implement a few so that others can be implemented likewise
 - [ ] Several lobbies per server if configured in the settings
+- [ ] A mode for qualifying / free practice where players are ordered by fastest lap
 
 
 
