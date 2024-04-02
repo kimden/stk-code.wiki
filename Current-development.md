@@ -297,6 +297,7 @@ This section contains things that probably are not going to be implemented soon,
 - [ ] — Allow selecting length not fitting into int8
 - [ ] Other tournament formats for any mode (or any mode that is team-based / vice versa)
 - [ ] — Generalize the format, and then implement a few so that others can be implemented likewise
+- [ ] Several lobbies per server if configured in the settings
 
 
 
