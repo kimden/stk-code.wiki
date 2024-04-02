@@ -111,7 +111,7 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [x] `/id` command, same as checkaddon but simply giving the id (with typo fixing of course)
 - [ ] `/addons` but only count
 - [ ] Allow `grep` over addons printed - or over files
-- [ ] (Doubts) Allow to use a command like "I want to stay on the server but I'll be away for $n$ minutes", and then the server doesn't kick the player from ingame. It probably differs from usual `/spectate` in the way that you can have a `/spectate` effect when being ingame - not sure it is needed
+- [ ] (Doubts) Allow to use a command like "I want to stay on the server but I'll be away for $n$ minutes", and then the server doesn't kick the player from ingame or from the lobby. It probably differs from usual `/spectate` in the way that you can have a `/spectate` effect when being ingame - not sure it is needed
 - [ ] Add hitbox thresholds to server config so that overly big and / or small karts are not allowed server-side (client may use them but for server the hitbox will be tux / anything else? / specified?) 
 - [ ] Reset command for soccer
 - [ ] (Possible only if kart changing ingame is possible) Kart elimination for soccer - each goal the opposite team gets a gnu more (for ctf, each flag?)
@@ -199,6 +199,7 @@ Voting could be seen in a few previously made fork versions, however, its possib
 Crown order is different from the official version, partially due to different behaviour of `/spectate` command and a few inconveniences in the official implementation of hourglassed players (IIRC).
 
 - [ ] Fix the situation when the spectators are ahead of non-spectators joining later in the crown order
+- [ ] Spectators should be able to choose if they want to watch the games or not (technically it implies the name for them should be rather 'away' players than 'spectators')
 - [ ] (Does it happen now?) Spectators may have problems unspectating (should have been resolved before in one of commits?)
 - [ ] Fix the join sound happening when there are hourglassed players
 - [ ] After switching from battle to racing (or generally between modes), some players may be hourglassed for no reason. Examples: [jonny12x was hourglassed here after Battle Island](https://cdn.discordapp.com/attachments/942768121956167710/1009509361296621639/unknown.png), +2 more example when 14th or even 13th player(s) were hourglassed.
