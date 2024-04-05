@@ -170,6 +170,8 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] (Seems like not needed with subcommands?) Rename `/shuffle` (which sets if the GP grid is shuffled or sorted by points) to avoid confusion with `/queue shuffle`
 - [ ] Add a separate class for GP scoring systems and avoid hardcoding them in `ServerLobby::loadCustomScoring`
 - [ ] (?) Remove `/queue show` and `/length check` for the reason that the base functions do the same
+- [ ] `/timeout` command doesn't work
+- [ ] Categories should be able to be processed in almost all places where usernames can be
 
 #### Speedrunning commands
 - [ ] `/record` should take the current/last used track (or last queried track?) by default
