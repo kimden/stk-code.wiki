@@ -172,6 +172,7 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] (?) Remove `/queue show` and `/length check` for the reason that the base functions do the same
 - [ ] `/timeout` command doesn't work
 - [ ] Categories should be able to be processed in almost all places where usernames can be
+- [ ] Technically, servers with 1 playable slot could have the same functionality as singleplayer (speedrun) servers, but I'm not sure it's good to merge them completely (imagine voting for 1 slot and suddenly the crown gets more permissions?). Maybe the solution is to just allow singleplayer (half-singleplayer?) permissions to all players of `only-host-riding` servers, extend it to full singleplayer permissions when slots = 1, and to separate `only-host-riding` from slots completely.
 
 #### Speedrunning commands
 - [ ] `/record` should take the current/last used track (or last queried track?) by default
