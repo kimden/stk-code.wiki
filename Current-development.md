@@ -121,6 +121,7 @@ Command manager is the main part of [#5](https://github.com/kimden/stk-code/pull
 - [ ] Remake `/mute` (if it isn't done yet)
 - [ ] — (Does it happen now?) Current `/mute` probably doesn't work with absent players (intended by base repo?) - tells to do `/0` and then `Pick one of 1 options, or use /0, or a different command`
 - [ ] Add parameter to `/moreaddons` / `/getaddons` - how many lines to show (think about parameter order)
+- [ ] Add parameter to `/getaddons` - user to invoke it for
 - [ ] Add parameter `[player]` for those addon query function which are used to check your addons (think about parameter order)
 - [ ] (?) Should `/getaddons` still list all addons available to install, no matter what is allowed to play on the server? (Rather no but it's discussable)
 - [ ] Addon count for joining players/those who change their addons in the lobby should be counted only over allowed maps in all commands (for example, if 12 addons are allowed and play threshold is 6, one needs 6 of **those 12** addons)
