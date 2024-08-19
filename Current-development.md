@@ -26,10 +26,10 @@ Allow pushing a custom map filter:
 - [ ] Allow excluding or including previously selected maps, but make it more efficient (for the cases like removing all / big number of previous maps)
 - [x] .
 - [x] (temporary) Allow pushing a random (addon) map without custom filters
-- [ ] (temporary, ?) Add temporary placeholders like `-` and `-addon` to the list of the typo fixer for `/queue` comamnd
+- [ ] (temporary, ?) Add temporary placeholders like `-` and `-addon` to the list of the typo fixer for `/queue` command
 - [ ] Get rid of temporary mechanisms
 - [x] .
-- [ ] Allow specifying max number of players for a map (as it is currently a part of filter code; is it really needed?)
+- [ ] Allow specifying max number of players for a map outside of server config (as it is currently a part of filter code; is it really needed?)
 - [ ] — Consider other things that could be specified when pushing into the queue
 - [x] .
 - [x] Add `/queue clear`
@@ -55,7 +55,7 @@ The same as everything above but applies to karts.
 - [x] Add default kart queue
 - [ ] Integrate Kart elimination and the kart queue
 - [x] Fix / investigate if it's related: Addon karts became normal client-side but tux hitbox + medium class server-side (caused by either b5eeb68 or a582102)
-- [ ] Fix / investigate if it's related: Intense lag spikes for a short time period (sometimes during the whole game)
+- [ ] (Does it happen now?) Fix / investigate if it's related: Intense lag spikes for a short time period (sometimes during the whole game)
 
 ### Other/combined queues
 - [x] Implement combined actions for queues (kart + track), except pushing
@@ -248,11 +248,11 @@ Before #5, soccer tournaments were held in a separate mode, with own commands. B
 ### Database changes
 
 - [ ] If a local account player quits, the corresponding database record does not have `*`: [picture](https://cdn.discordapp.com/attachments/1013102114727268462/1040625522381684766/image.png)
-- [ ] Update all table creation queries so that the below changes can be used
+- [x] Update all table creation queries so that the below changes can be used
 
 Change database schema and code to save the following on the server:
 - [x] player's kart
-- [ ] fastest lap per player
+- [x] fastest lap per player
 - [x] difficulty
 - [x] player's kart color
 - [x] config
@@ -260,21 +260,20 @@ Change database schema and code to save the following on the server:
 - [x] disconnection time if any
 - [x] team (currently using kart color — should it be denoted by name or number?)
 - results from other modes:
-- [ ] — Soccer
+- [x] — Soccer
 - [x] — FFA
-- [ ] — — Find out how people end up written in the FFA results twice: once with normal kart, another time as quitter
-- [ ] — CTF
+- [ ] — — (Does the bug still happen after the rewrite?) Find out how people end up written in the FFA results twice: once with normal kart, another time as quitter
+- [x] — CTF
 
-**Please don't hesitate** to propose other things that could be useful when stored in the database, as database schema is not planned to be changed at any arbitrary moment - it takes time to upgrade existing databases to include new fields!
+~~**Please don't hesitate** to propose other things that could be useful when stored in the database, as database schema is not planned to be changed at any arbitrary moment - it takes time to upgrade existing databases to include new fields!~~ Database schema was changed, significantly increasing the number of columns in the results table. Minor additions are still possible, but major are unlikely to happen soon.
 
 
 
 
 ## General issues
 
-- [ ] Investigate why servers crash upon closing
-- [ ] Investigate why servers don't have IPv6 in around $30$% of starts
-
+- [x] Investigate why servers crash upon closing
+- [x] Investigate why servers don't have IPv6 in around $30$% of starts
 
 
 
